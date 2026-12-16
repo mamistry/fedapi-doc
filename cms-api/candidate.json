@@ -1,0 +1,512 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "cms-api: federated GraphQL subgraph for GSP CMS content",
+    "output": ".archify/architecture-cms-api-20261213-224148/cms-api-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/warnermediacode/sports-gsp-cms-api",
+      "provider": "github",
+      "revision": "d4d56ee31cf1446349a479c8fe2655251d271e71"
+    },
+    "views": [
+      {
+        "id": "product-path",
+        "label": "Product path",
+        "focus": [
+          "gateway",
+          "api",
+          "schema",
+          "mongo",
+          "affiliates"
+        ],
+        "note": "An app asks the gateway for content. cms-api answers from the CMS database, plus where-to-watch data."
+      },
+      {
+        "id": "entity-lookup",
+        "label": "Entity lookup",
+        "focus": [
+          "gateway",
+          "entities",
+          "loaders",
+          "redis",
+          "mongo"
+        ],
+        "note": "Another subgraph asks for an Article, Tag, Video or Brand by id. Loaders batch the ids, Redis answers first."
+      },
+      {
+        "id": "cache-layers",
+        "label": "Cache layers",
+        "focus": [
+          "ctx",
+          "plugins",
+          "loaders",
+          "redis"
+        ],
+        "note": "Layer 1 is the whole-response cache. Layer 2 is per-entity cache inside the loaders. Both live in Redis."
+      },
+      {
+        "id": "invalidation",
+        "label": "Invalidation",
+        "focus": [
+          "internal",
+          "api",
+          "invalidation",
+          "mongo",
+          "redis"
+        ],
+        "note": "Two opt-in paths delete cache keys early: a Mongo change stream and a REST call. Otherwise TTLs expire."
+      },
+      {
+        "id": "failure-handling",
+        "label": "Failure handling",
+        "focus": [
+          "redis",
+          "loaders",
+          "affiliates",
+          "mongo",
+          "plugins"
+        ],
+        "note": "Redis failures become cache misses. Mongo and Affiliates calls have timeouts. Errors leave through one formatter."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "gateway",
+      "type": "external",
+      "label": "Federated gateway",
+      "sublabel": "supergraph, outside this repo",
+      "explanation": "The gateway composes cms-api with other subgraphs. It sends cms-api normal queries and `_entities` lookups, which ask cms-api to fill in an Article, Tag, Video or ContentBrand that another subgraph referenced by key. This repo only exposes the subgraph; it contains no gateway code.",
+      "sources": [
+        {
+          "path": "v1/src/index.ts",
+          "line": 103,
+          "end_line": 111,
+          "label": "Builds subgraph schema"
+        }
+      ]
+    },
+    {
+      "id": "internal",
+      "type": "external",
+      "label": "Internal callers",
+      "sublabel": "x-cms-auth and REST",
+      "explanation": "Trusted internal callers. A request that carries the `x-cms-auth` header is treated as internal: it skips the shared response cache, so unfiltered internal answers never reach app users. The same callers use the REST routes for cache invalidation, content validity and tag lookup.",
+      "sources": [
+        {
+          "path": "v1/src/index.ts",
+          "line": 197,
+          "label": "internalRequest flag"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Express 5 server",
+      "sublabel": "/graphql plus REST routes",
+      "explanation": "One HTTP process. `/graphql` serves the subgraph. `/cache-invalidations`, `/content-validity` and `/tags` are small REST helpers. `/hc` is the health check and `/voyager` is a schema explorer. Errors that escape the GraphQL layer end in one Express error handler.",
+      "sources": [
+        {
+          "path": "v1/src/index.ts",
+          "line": 65,
+          "end_line": 91,
+          "label": "Routes"
+        },
+        {
+          "path": "v1/src/index.ts",
+          "line": 180,
+          "end_line": 203,
+          "label": "/graphql middleware"
+        }
+      ]
+    },
+    {
+      "id": "ctx",
+      "type": "backend",
+      "label": "Per-request context",
+      "sublabel": "loaders, tenant data, DMA",
+      "tag": "built per request",
+      "explanation": "Every request gets fresh DataLoaders, an Affiliates data source, the viewer's DMA (metro) code and the `internalRequest` flag. Fresh loaders mean batching and de-duplication last for one request only; they never leak between users.",
+      "sources": [
+        {
+          "path": "v1/src/index.ts",
+          "line": 186,
+          "end_line": 201,
+          "label": "Context factory"
+        }
+      ]
+    },
+    {
+      "id": "plugins",
+      "type": "backend",
+      "label": "Apollo Server pipeline",
+      "sublabel": "cache, logging, errors",
+      "explanation": "Apollo Server 5 runs the response-cache plugin, cache-control (default max age 240 s), Observa logging and payload metrics around every operation. The cache key is a sha256 of the operation, extended with the viewer's experience, the DMA code and a `contentbrand` marker when the query touches brands. Errors pass through `errorHandler`, which maps them to a status code.",
+      "sources": [
+        {
+          "path": "v1/src/index.ts",
+          "line": 113,
+          "end_line": 149,
+          "label": "Plugin list"
+        },
+        {
+          "path": "v1/src/lib/errorHandler.ts",
+          "line": 11,
+          "end_line": 37,
+          "label": "Error formatter"
+        }
+      ]
+    },
+    {
+      "id": "schema",
+      "type": "backend",
+      "label": "Subgraph schema and queries",
+      "sublabel": "45 root queries",
+      "explanation": "Built with graphql-compose from the shared Mongoose schemas, then `buildSubgraphSchema` adds federation v2. Root queries cover articles, videos, tags, channels, pages, menus, config, search and brands. Each root query gets a `tenant` and a `publishedOnly` argument, so drafts stay hidden unless a caller asks for them and the environment allows it. There are no real mutations.",
+      "sources": [
+        {
+          "path": "v1/src/types/Query.ts",
+          "line": 31,
+          "end_line": 90,
+          "label": "Root queries and args"
+        },
+        {
+          "path": "v1/src/schema.ts",
+          "line": 16,
+          "end_line": 66,
+          "label": "Schema composition"
+        }
+      ]
+    },
+    {
+      "id": "entities",
+      "type": "backend",
+      "label": "Entity resolvers",
+      "sublabel": "Article, TagV2, VideoV2, Brand",
+      "explanation": "`__resolveReference` for Article, TagV2, VideoV2 and ContentBrand. Each reads a `hash` or key from the representation the gateway sent, decodes it to a tenant and an id, then calls a DataLoader. If nothing is found it returns null, or an error when `ENABLE_REFERENCE_NOT_FOUND_ERRORS` is true.",
+      "sources": [
+        {
+          "path": "v1/src/resolvers/referenceResolvers.ts",
+          "line": 80,
+          "end_line": 93,
+          "label": "Article reference"
+        },
+        {
+          "path": "v1/src/resolvers/referenceResolvers.ts",
+          "line": 161,
+          "end_line": 175,
+          "label": "TagV2 reference"
+        },
+        {
+          "path": "v1/src/resolvers/referenceResolvers.ts",
+          "line": 248,
+          "end_line": 263,
+          "label": "VideoV2 reference"
+        }
+      ]
+    },
+    {
+      "id": "loaders",
+      "type": "backend",
+      "label": "DataLoader batching",
+      "sublabel": "one batch per loader per tick",
+      "tag": "results in key order",
+      "explanation": "Loaders are created lazily and keyed by their arguments (tenant, published state). Many `.load(id)` calls in one tick collapse into one batch function call, which checks Redis with one MGET and then asks Mongo for the misses. Loader arguments must stay the same for every item of one kind, or each item gets its own loader and nothing batches.",
+      "sources": [
+        {
+          "path": "v1/src/dataloaders/index.ts",
+          "line": 15,
+          "end_line": 39,
+          "label": "Loader factory"
+        },
+        {
+          "path": "v1/src/dataloaders/batchFunctions.ts",
+          "line": 382,
+          "end_line": 436,
+          "label": "Example batch function"
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis or Valkey",
+      "sublabel": "response + entity caches",
+      "tag": "fail-open",
+      "explanation": "One cache cluster holds the Apollo response cache and the per-entity caches written by loaders. It runs as a single node or a cluster (`CACHE_SUPPORTS_CLUSTER_MODE`) and can be turned off (`DISABLE_CACHE`). A Redis error is logged and counted, then treated as a miss, so the API keeps answering from Mongo.",
+      "sources": [
+        {
+          "path": "v1/src/lib/cache/redisManager.ts",
+          "line": 102,
+          "end_line": 125,
+          "label": "Client selection"
+        },
+        {
+          "path": "v1/src/lib/cache/redisManager.ts",
+          "line": 196,
+          "end_line": 203,
+          "label": "Keyv with fail-open"
+        },
+        {
+          "path": "v1/src/lib/cache/cacheFailOpen.ts",
+          "line": 37,
+          "end_line": 62,
+          "label": "Degrade to miss"
+        }
+      ]
+    },
+    {
+      "id": "mongo",
+      "type": "database",
+      "label": "MongoDB (per tenant)",
+      "sublabel": "CMS library and Atlas Search",
+      "explanation": "The source of truth. One connection per enabled tenant; today the checked-in config enables only `br`. Content types share the `library` collection through discriminators. Read preference, pool size and the connect, socket and server-selection timeouts come from environment variables with defaults. Search resolvers use Atlas Search indexes.",
+      "sources": [
+        {
+          "path": "v1/src/datasources/mongoDb.ts",
+          "line": 27,
+          "end_line": 55,
+          "label": "Pool, timeouts, read pref"
+        },
+        {
+          "path": "v1/src/datasources/mongoDb.ts",
+          "line": 119,
+          "end_line": 142,
+          "label": "Library discriminators"
+        },
+        {
+          "path": "v1/.app-config.yaml",
+          "line": 56,
+          "end_line": 57,
+          "label": "Enabled tenants"
+        }
+      ]
+    },
+    {
+      "id": "affiliates",
+      "type": "external",
+      "label": "Affiliates API",
+      "sublabel": "where to watch (REST)",
+      "tag": "10 s timeout",
+      "explanation": "An external REST service that says which providers carry a league's games. Tags and channel components expose it as `watchInfo`. Calls abort after 10 s, and responses are cached by Apollo's HTTP cache (default 2 h, overridable by app config).",
+      "sources": [
+        {
+          "path": "v1/src/datasources/affiliatesApi.ts",
+          "line": 71,
+          "end_line": 81,
+          "label": "Request, cache, timeout"
+        },
+        {
+          "path": "v1/src/types/TagV2.ts",
+          "line": 178,
+          "label": "TagV2 caller"
+        },
+        {
+          "path": "v1/src/types/ChannelComponent.ts",
+          "line": 218,
+          "label": "Component caller"
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "type": "backend",
+      "label": "REST helpers",
+      "sublabel": "/content-validity and /tags",
+      "explanation": "Two small internal endpoints. `/content-validity` reports whether up to 50 Articles or VideoV2 ids are VALID, UNPUBLISHED or NOT_FOUND. `/tags` looks up display names for up to 15 tag uuids. Both bypass GraphQL.",
+      "sources": [
+        {
+          "path": "v1/src/lib/contentValidity/contentValidityService.ts",
+          "line": 4,
+          "end_line": 9,
+          "label": "Types and batch cap"
+        },
+        {
+          "path": "v1/src/lib/tagLookup/tagLookupService.ts",
+          "line": 3,
+          "end_line": 12,
+          "label": "Tag lookup"
+        }
+      ]
+    },
+    {
+      "id": "invalidation",
+      "type": "backend",
+      "label": "Cache invalidation",
+      "sublabel": "change stream + REST",
+      "tag": "opt-in flags",
+      "explanation": "Two paths remove stale cache keys early. A Mongo change stream on the `contentbrands` collection clears brand keys (flag `ENABLE_CACHE_INVALIDATION`). `POST /cache-invalidations` clears VIDEO_V2 and ARTICLE keys (flag `ENABLE_CACHE_INVALIDATION_API`; articles also need `ARTICLE_CACHE_KEYS_ENABLED`). With neither flag, only TTLs expire entries.",
+      "sources": [
+        {
+          "path": "v1/src/lib/cache/invalidation/cacheInvalidationManager.ts",
+          "line": 23,
+          "label": "Registers ContentBrand"
+        },
+        {
+          "path": "v1/src/lib/cache/invalidation/baseCacheInvalidator.ts",
+          "line": 100,
+          "end_line": 103,
+          "label": "Change stream watch"
+        },
+        {
+          "path": "v1/src/lib/cache/invalidation/cacheInvalidationService.ts",
+          "line": 124,
+          "end_line": 131,
+          "label": "REST handlers and flag"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "gateway-to-api",
+      "from": "gateway",
+      "to": "api",
+      "label": "POST /graphql",
+      "variant": "emphasis"
+    },
+    {
+      "id": "internal-to-api",
+      "from": "internal",
+      "to": "api",
+      "label": "x-cms-auth, REST"
+    },
+    {
+      "id": "api-to-ctx",
+      "from": "api",
+      "to": "ctx",
+      "label": "build context"
+    },
+    {
+      "id": "ctx-to-plugins",
+      "from": "ctx",
+      "to": "plugins",
+      "label": "internalRequest, DMA",
+      "variant": "security"
+    },
+    {
+      "id": "plugins-to-redis",
+      "from": "plugins",
+      "to": "redis",
+      "label": "response cache get/set"
+    },
+    {
+      "id": "plugins-to-schema",
+      "from": "plugins",
+      "to": "schema",
+      "label": "run on cache miss"
+    },
+    {
+      "id": "schema-to-entities",
+      "from": "schema",
+      "to": "entities",
+      "label": "_entities"
+    },
+    {
+      "id": "schema-to-loaders",
+      "from": "schema",
+      "to": "loaders",
+      "label": "field loads"
+    },
+    {
+      "id": "entities-to-loaders",
+      "from": "entities",
+      "to": "loaders",
+      "label": "load(id)"
+    },
+    {
+      "id": "loaders-to-redis",
+      "from": "loaders",
+      "to": "redis",
+      "label": "MGET, pipelined SET"
+    },
+    {
+      "id": "loaders-to-mongo",
+      "from": "loaders",
+      "to": "mongo",
+      "label": "$in on misses"
+    },
+    {
+      "id": "schema-to-mongo",
+      "from": "schema",
+      "to": "mongo",
+      "label": "finds, Atlas Search"
+    },
+    {
+      "id": "schema-to-affiliates",
+      "from": "schema",
+      "to": "affiliates",
+      "label": "watchInfo",
+      "variant": "dashed"
+    },
+    {
+      "id": "api-to-rest",
+      "from": "api",
+      "to": "rest",
+      "label": "REST routes"
+    },
+    {
+      "id": "rest-to-mongo",
+      "from": "rest",
+      "to": "mongo",
+      "label": "validity check"
+    },
+    {
+      "id": "api-to-invalidation",
+      "from": "api",
+      "to": "invalidation",
+      "label": "POST /cache-invalidations"
+    },
+    {
+      "id": "mongo-to-invalidation",
+      "from": "mongo",
+      "to": "invalidation",
+      "label": "change stream",
+      "variant": "dashed"
+    },
+    {
+      "id": "invalidation-to-redis",
+      "from": "invalidation",
+      "to": "redis",
+      "label": "DEL, SCAN+DEL"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "In plain English",
+      "items": [
+        "Apps never call cms-api directly. The gateway does.",
+        "It serves CMS content: articles, videos, tags, channels, pages.",
+        "Content is read-only here. The only write is a mock-only field.",
+        "Redis keeps hot answers so Mongo is not hit on every request."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Flags that change behaviour",
+      "items": [
+        "ENABLE_CACHE_INVALIDATION: brand change stream",
+        "ENABLE_CACHE_INVALIDATION_API: REST invalidation",
+        "ARTICLE_CACHE_KEYS_ENABLED: per-article key index",
+        "DISABLE_CACHE and CACHE_SUPPORTS_CLUSTER_MODE: cache mode"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Not in this code",
+      "items": [
+        "No lock or single-flight on cache misses (no stampede guard)",
+        "No real GraphQL mutations; only the mock-gated createMockManualTweets",
+        "Gateway and other subgraphs live in other repositories"
+      ]
+    }
+  ]
+}

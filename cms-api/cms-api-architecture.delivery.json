@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "55c915ad-7d6d-427d-babb-48a3aa0d50c0",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/mamistry/github/sports-gsp-cms-api/.archify/architecture-cms-api-20261213-224148/candidate.json",
+  "output": "/Users/mamistry/github/sports-gsp-cms-api/.archify/architecture-cms-api-20261213-224148/cms-api-architecture.html",
+  "specification": {
+    "sha256": "b65e06f8f58c5aa8f5afa44b6d60f330aabb7f040c27a99891f7472043f15e21",
+    "bytes": 16653
+  },
+  "artifact": {
+    "sha256": "8949db55b403dc6dab702ffc26dbe7e2b98aad793379c582d2908263c47241bf",
+    "bytes": 979578
+  }
+}

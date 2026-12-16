@@ -1,0 +1,8150 @@
+{
+  "queries": [
+    {
+      "name": "getArticleByCmsId",
+      "type": "Article",
+      "desc": "getArticleByCmsId | CMS API",
+      "args": [
+        {
+          "name": "cmsId",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getArticleByUUID",
+      "type": "Article",
+      "desc": "getArticleByUUID | CMS API",
+      "args": [
+        {
+          "name": "uuid",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getArticleByDisplayId",
+      "type": "Article",
+      "desc": "getArticleByDisplayId | CMS API",
+      "args": [
+        {
+          "name": "displayId",
+          "type": "Int!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The display id of the article"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getArticleBySlug",
+      "type": "Article",
+      "desc": "getArticleBySlug | CMS API",
+      "args": [
+        {
+          "name": "slug",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getAllArticles",
+      "type": "ArticleConnection",
+      "desc": "getAllArticles | CMS API",
+      "args": [
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        },
+        {
+          "name": "before",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "after",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "Int",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "skip",
+          "type": "Int",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "searchParams",
+          "type": "ArticleFindManyParametersInput",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "sort",
+          "type": "ContentLibrarySortParametersInput",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "liveBlog",
+      "type": "Article",
+      "desc": "liveBlog | CMS API",
+      "args": [
+        {
+          "name": "displayId",
+          "type": "Int!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The display id of the article"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ]
+    },
+    {
+      "name": "getAllVideos",
+      "type": "[Video]",
+      "desc": "getAllVideos | CMS API",
+      "args": [
+        {
+          "name": "limit",
+          "type": "Int",
+          "required": false,
+          "nonNull": false,
+          "default": "25",
+          "desc": null
+        },
+        {
+          "name": "order",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": "\"asc\"",
+          "desc": null
+        },
+        {
+          "name": "skip",
+          "type": "Int",
+          "required": false,
+          "nonNull": false,
+          "default": "0",
+          "desc": null
+        },
+        {
+          "name": "videoFilters",
+          "type": "VideoFiltersInput",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getVideosByEventId",
+      "type": "[Video]",
+      "desc": "getVideosByEventId | CMS API",
+      "args": [
+        {
+          "name": "eventId",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": "The expected value is the Sport Radar ID of the Event (ex. `sr:match:1234`)."
+        },
+        {
+          "name": "limit",
+          "type": "Int",
+          "required": false,
+          "nonNull": false,
+          "default": "25",
+          "desc": null
+        },
+        {
+          "name": "order",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": "\"asc\"",
+          "desc": null
+        },
+        {
+          "name": "skip",
+          "type": "Int",
+          "required": false,
+          "nonNull": false,
+          "default": "0",
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getVideoById",
+      "type": "Video",
+      "desc": "getVideoById | CMS API",
+      "args": [
+        {
+          "name": "id",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getVideoByCmsId",
+      "type": "Video",
+      "desc": "getVideoByCmsId | CMS API",
+      "args": [
+        {
+          "name": "cmsId",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "Int",
+          "required": false,
+          "nonNull": false,
+          "default": "25",
+          "desc": null
+        },
+        {
+          "name": "skip",
+          "type": "Int",
+          "required": false,
+          "nonNull": false,
+          "default": "0",
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getVideosByTeamId",
+      "type": "[Video]",
+      "desc": "getVideosByTeamId | CMS API",
+      "args": [
+        {
+          "name": "teamId",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": "The expected value is the Sport Radar ID of the Team (ex. `sr:competitor:1234`)."
+        },
+        {
+          "name": "limit",
+          "type": "Int",
+          "required": false,
+          "nonNull": false,
+          "default": "25",
+          "desc": null
+        },
+        {
+          "name": "order",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": "\"desc\"",
+          "desc": null
+        },
+        {
+          "name": "skip",
+          "type": "Int",
+          "required": false,
+          "nonNull": false,
+          "default": "0",
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getPageByUri",
+      "type": "Page",
+      "desc": "getPageByUri | CMS API",
+      "args": [
+        {
+          "name": "uri",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "componentFilters",
+          "type": "PageComponentFiltersInput",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getAllPlaylists",
+      "type": "[Playlist]",
+      "desc": "getAllPlaylists | CMS API",
+      "args": [
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getPlaylistById",
+      "type": "Playlist",
+      "desc": "getPlaylistById | CMS API",
+      "args": [
+        {
+          "name": "id",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getPlaylistByCmsId",
+      "type": "Playlist",
+      "desc": "getPlaylistByCmsId | CMS API",
+      "args": [
+        {
+          "name": "cmsId",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getPlaylistByEventId",
+      "type": "Playlist",
+      "desc": "getPlaylistByEventId | CMS API",
+      "args": [
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "eventId",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": "The expected value is the Sport Radar ID of the Event (ex. `sr:match:123`). **NOT** the LET ID."
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getTaxonomyByIdAndType",
+      "type": "TaxonomyTerm",
+      "desc": "getTaxonomyByIdAndType | CMS API",
+      "args": [
+        {
+          "name": "id",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "type",
+          "type": "TaxonomyType!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getAllMenus",
+      "type": "[Menu]",
+      "desc": "getAllMenus | CMS API",
+      "args": [
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getMenuById",
+      "type": "Menu",
+      "desc": "getMenuById | CMS API",
+      "args": [
+        {
+          "name": "id",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": "The **text** ID of the Menu. This is an ID such as `main` or `footer`."
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getConfigJsonByUri",
+      "type": "ConfigJson",
+      "desc": "getConfigJsonByUri | CMS API",
+      "args": [
+        {
+          "name": "uri",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getTagByForeignId",
+      "type": "TagV2",
+      "desc": "getTagByForeignId | CMS API",
+      "args": [
+        {
+          "name": "foreignId",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The foreign ID to look up matching tags"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getTagByForeignIds",
+      "type": "[TagV2]",
+      "desc": "getTagByForeignIds | CMS API",
+      "args": [
+        {
+          "name": "foreignIds",
+          "type": "[String!]!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "A list of foreign IDs to look up matching tags"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getTagByUUID",
+      "type": "TagV2",
+      "desc": "getTagByUUID | CMS API",
+      "args": [
+        {
+          "name": "uuid",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The UUID of the Tag"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getTagBySlugs",
+      "type": "[TagV2]",
+      "desc": "getTagBySlugs | CMS API",
+      "args": [
+        {
+          "name": "slugs",
+          "type": "[String!]!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "A list of slugs to lookup matching tags"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "tags",
+      "type": "TagV2Connection",
+      "desc": "tags | CMS API",
+      "args": [
+        {
+          "name": "tagParams",
+          "type": "TagsQueryInput!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "paginationControl",
+          "type": "PaginationControlInput",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "300"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tagByType",
+      "type": "TagV2SearchConnection!",
+      "desc": "tagByType | CMS API",
+      "args": [
+        {
+          "name": "type",
+          "type": "TagTypeV2!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "Filter tags by their type field"
+        },
+        {
+          "name": "searchParams",
+          "type": "TagByTypeSearchParamsInput",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "sort",
+          "type": "TagByTypeSortParamsInput",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "after",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "before",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "Int",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "liveActivityRelatedTags",
+      "type": "LiveActivityRelatedTags!",
+      "desc": "liveActivityRelatedTags | CMS API",
+      "args": [
+        {
+          "name": "tagUuid",
+          "type": "ID!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "GAMECAST: the GameCast tag UUID. RELATED: a Team, Conference, Division or League tag UUID."
+        },
+        {
+          "name": "scope",
+          "type": "LiveActivityRelatedTagsScope!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "GAMECAST returns the teams in the game; RELATED returns every team in the league of the tag."
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "300"
+          }
+        }
+      ]
+    },
+    {
+      "name": "getTagGroupByUUID",
+      "type": "TagGroup",
+      "desc": "getTagGroupByUUID | CMS API",
+      "args": [
+        {
+          "name": "uuid",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The UUID of the Tag Group"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getTagGroupsBySlugs",
+      "type": "[TagGroup]",
+      "desc": "getTagGroupsBySlugs | CMS API",
+      "args": [
+        {
+          "name": "slugs",
+          "type": "[String!]!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "A list of slugs to lookup matching tag groups"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "findTagGroup",
+      "type": "TagGroup",
+      "desc": "findTagGroup | CMS API",
+      "args": [
+        {
+          "name": "findTagGroupParams",
+          "type": "FindTagGroupInput!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getChannelByCmsId",
+      "type": "Channel",
+      "desc": "getChannelByCmsId | CMS API",
+      "args": [
+        {
+          "name": "cmsId",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getChannelByTagUUID",
+      "type": "Channel",
+      "desc": "getChannelByTagUUID | CMS API",
+      "args": [
+        {
+          "name": "tagUUID",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The UUID of the Tag (TagV2) of the Channel"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ]
+    },
+    {
+      "name": "getChannelByUUID",
+      "type": "Channel",
+      "desc": "getChannelByUUID | CMS API",
+      "args": [
+        {
+          "name": "uuid",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The UUID of the Channel"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getChannelBySlug",
+      "type": "Channel",
+      "desc": "getChannelBySlug | CMS API",
+      "args": [
+        {
+          "name": "slug",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The slug of the Tag (TagV2) of the Channel"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ]
+    },
+    {
+      "name": "getChannelComponentBySemanticId",
+      "type": "ChannelComponent",
+      "desc": "getChannelComponentBySemanticId | CMS API",
+      "args": [
+        {
+          "name": "channelUUID",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The UUID of the Channel"
+        },
+        {
+          "name": "semanticID",
+          "type": "SemanticID!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The semantic ID of the ChannelComponent. Only a configured set of semantic IDs is supported; other values return a BAD_USER_INPUT error that lists the supported values"
+        },
+        {
+          "name": "filter",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": "The groupHeader id string of the grouping to search. If omitted or unmatched, the default grouping is searched. Top level components are searched only when no grouping resolves, so a resolved grouping without the semanticID returns null"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "300"
+          }
+        }
+      ]
+    },
+    {
+      "name": "getAllVideosV2",
+      "type": "[VideoV2]",
+      "desc": "getAllVideosV2 | CMS API",
+      "args": [
+        {
+          "name": "playable",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "contentType",
+          "type": "VideoContentType",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "videoType",
+          "type": "VideoType",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tag",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getVideoV2ByCmsId",
+      "type": "VideoV2",
+      "desc": "getVideoV2ByCmsId | CMS API",
+      "args": [
+        {
+          "name": "cmsId",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getVideoV2ById",
+      "type": "VideoV2",
+      "desc": "getVideoV2ById | CMS API",
+      "args": [
+        {
+          "name": "eventId",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "Search by eventId"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getVideoV2ByEditId",
+      "type": "VideoV2",
+      "desc": "getVideoV2ByEditId | CMS API",
+      "args": [
+        {
+          "name": "editId",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "search by Offering.editId"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": []
+    },
+    {
+      "name": "getVideoV2TagIdsFromEventIds",
+      "type": "[VideoV2TagIds!]",
+      "desc": "getVideoV2TagIdsFromEventIds | CMS API",
+      "args": [
+        {
+          "name": "eventIds",
+          "type": "[String!]!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "List of VideoV2 eventIds to resolve tag ids for"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": [
+        {
+          "name": "deprecated",
+          "args": {
+            "reason": "\"No longer in use\""
+          }
+        }
+      ]
+    },
+    {
+      "name": "searchTagByMatchTermInternal",
+      "type": "[TagV2!]!",
+      "desc": "searchTagByMatchTermInternal | CMS API",
+      "args": [
+        {
+          "name": "searchParams",
+          "type": "TagSearchParamsInput",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ]
+    },
+    {
+      "name": "searchGamecastsByLeagueAndDateInternal",
+      "type": "[TagV2!]!",
+      "desc": "searchGamecastsByLeagueAndDateInternal | CMS API",
+      "args": [
+        {
+          "name": "league",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "Slug of the League TagV2 to search within, e.g. \"nba\" or \"college-football\"."
+        },
+        {
+          "name": "date",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": "Calendar date (YYYY-MM-DD). Defaults to today in the configured timezone. Cannot be combined with `startDate`/`endDate`."
+        },
+        {
+          "name": "startDate",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": "Inclusive range start (YYYY-MM-DD) in `timezone`. Must be passed with `endDate`; the range may span at most 14 days."
+        },
+        {
+          "name": "endDate",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": "Inclusive range end (YYYY-MM-DD) in `timezone`, through 23:59:59.999. Must be passed with `startDate` and be on or after it."
+        },
+        {
+          "name": "timezone",
+          "type": "String",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": "IANA timezone for interpreting `date`, `startDate`, `endDate` and \"today\". Defaults to America/New_York."
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ]
+    },
+    {
+      "name": "searchContentLibrary",
+      "type": "[ContentLibrarySearchResult]",
+      "desc": "searchContentLibrary | CMS API",
+      "args": [
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        },
+        {
+          "name": "searchParams",
+          "type": "ContentLibrarySearchParametersInput",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "sort",
+          "type": "ContentLibrarySortParametersInput",
+          "required": false,
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        }
+      ],
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "60"
+          }
+        }
+      ]
+    },
+    {
+      "name": "validateChannelSectionsInternal",
+      "type": "[ChannelSectionSupport!]!",
+      "desc": "validateChannelSectionsInternal | CMS API",
+      "args": [
+        {
+          "name": "tagUUIDs",
+          "type": "[String!]!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The UUIDs of the Tags (TagV2) whose channels should be checked"
+        },
+        {
+          "name": "semanticID",
+          "type": "SemanticID!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The section semantic ID to check each channel against"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "findContentBrandBySourceUrl",
+      "type": "ContentBrand",
+      "desc": "findContentBrandBySourceUrl | CMS API",
+      "args": [
+        {
+          "name": "source",
+          "type": "String!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": "The source identifier (typically a base url such as si.com) to find a matching ContentBrand for"
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant!",
+          "required": true,
+          "nonNull": true,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "publishedOnly",
+          "type": "Boolean",
+          "required": false,
+          "nonNull": false,
+          "default": "true",
+          "desc": null
+        }
+      ],
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "86400"
+          }
+        }
+      ]
+    },
+    {
+      "name": "getHelloWorld",
+      "type": "String",
+      "desc": null,
+      "args": [],
+      "directives": [
+        {
+          "name": "deprecated",
+          "args": {
+            "reason": "\"No longer needed\""
+          }
+        }
+      ]
+    }
+  ],
+  "mutations": [],
+  "types": {
+    "Action": {
+      "name": "Action",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "download",
+          "type": "Allowed",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "list",
+          "type": "Allowed",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "play",
+          "type": "Allowed",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 565
+    },
+    "AllowAll": {
+      "name": "AllowAll",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "allowAll",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 571
+    },
+    "Allowed": {
+      "name": "Allowed",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "allowed",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 575
+    },
+    "Article": {
+      "name": "Article",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"uuid\""
+          }
+        },
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"hash\""
+          }
+        },
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "120"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "schemaVersion",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cmsId",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tenant",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "contentType",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "contentSubtype",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "created",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"use field createdAt which is a correctly typed Date\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "changed",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"use field updatedAt which is a correctly typed Date\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "publishedDateTime",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isDeleted",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "inaccessible",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "isAdSensitive",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isEvergreen",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPtScheduled",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "hideBetModule",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "displayId",
+          "type": "Int",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "legacy",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "primaryTag",
+          "type": "TagV2",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "image",
+          "type": "Image",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "metatags",
+          "type": "[PageMetatags]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "slug",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "ampUrl",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tags",
+          "type": "[TagV2]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "betTags",
+          "type": "[TagV2]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "containsGeoblockedContent",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "author",
+          "type": "ArticleAuthor",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "slides",
+          "type": "[Slide]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "liveBlog",
+          "type": "LiveBlog",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "hash",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "primaryTagNullable",
+          "type": "TagV2",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 579
+    },
+    "ArticleAuthor": {
+      "name": "ArticleAuthor",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "photoUrl",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "socialMediaHandles",
+          "type": "[SocialMediaHandle]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tag",
+          "type": "TagV2",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 618
+    },
+    "ArticleConnection": {
+      "name": "ArticleConnection",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "totalFound",
+          "type": "Int!",
+          "desc": "The total number of items *found* by the search",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "totalReturned",
+          "type": "Int!",
+          "desc": "The total number of items *returned* by the search",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "edges",
+          "type": "[ArticleEdge!]!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "pageInfo",
+          "type": "PageInfo!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 627
+    },
+    "ArticleEdge": {
+      "name": "ArticleEdge",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "cursor",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "node",
+          "type": "Article!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 636
+    },
+    "BillingOrder": {
+      "name": "BillingOrder",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "scope",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "value",
+          "type": "Int",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 641
+    },
+    "Brand": {
+      "name": "Brand",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "id",
+          "type": "Identifier",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "primary",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 646
+    },
+    "Channel": {
+      "name": "Channel",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"uuid\""
+          }
+        },
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "schemaVersion",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isDeleted",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "inaccessible",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "tenant",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cmsId",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "headline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "type",
+          "type": "ChannelType",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tag",
+          "type": "TagV2!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isTemplate",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "created",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"use field createdAt which is a correctly typed Date\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "changed",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"use field updatedAt which is a correctly typed Date\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "metatags",
+          "type": "[PageMetatags]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "gameState",
+          "type": "GameState",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "components",
+          "type": "[ChannelComponent]!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "groupings",
+          "type": "[Grouping]",
+          "desc": null,
+          "args": [
+            {
+              "name": "filter",
+              "type": "String",
+              "required": false,
+              "nonNull": false,
+              "default": null,
+              "desc": "The groupHeader id string to filter by"
+            }
+          ],
+          "directives": []
+        },
+        {
+          "name": "groupingList",
+          "type": "[GroupingHeader]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "programmingConfiguration",
+          "type": "ChannelProgrammingConfiguration",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 651
+    },
+    "ChannelComponent": {
+      "name": "ChannelComponent",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"uuid\""
+          }
+        },
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "tagUUID",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tagSlug",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tagType",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "semanticID",
+          "type": "SemanticID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "semanticType",
+          "type": "SemanticType",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isDomesticOnly",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "weight",
+          "type": "Int",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "headline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "subheadline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "link",
+          "type": "Link",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "images",
+          "type": "[ImageWithStyle]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "interlacingInterval",
+          "type": "Int",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "displayTitle",
+          "type": "String",
+          "desc": "Used to display a component title such as \"In Your Area\" or \"Recommended Sports & Leagues\"",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tagData",
+          "type": "[TagV2]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "regionCacheKey",
+          "type": "String",
+          "desc": "The DMA (metro) code used to resolve region-specific data on this component, or null when no DMA code is available. Informational only: the response cache is partitioned by DMA for any query selecting tagData, whether or not this field is requested. Useful for confirming which market a cached response was built for.",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "watchInfo",
+          "type": "[WatchInfo]",
+          "desc": null,
+          "args": [
+            {
+              "name": "providerName",
+              "type": "String",
+              "required": false,
+              "nonNull": false,
+              "default": null,
+              "desc": "Optionally specify a specific affiliate to return. If omitted all affiliates will be returned"
+            }
+          ],
+          "directives": []
+        }
+      ],
+      "startLine": 680
+    },
+    "ChannelProgrammingConfiguration": {
+      "name": "ChannelProgrammingConfiguration",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "decayThresholdHours",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "applyDecayThresholdToChildren",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "recency",
+          "type": "[ChannelProgrammingConfigurationRecency]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 712
+    },
+    "ChannelProgrammingConfigurationRecency": {
+      "name": "ChannelProgrammingConfigurationRecency",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "packageType",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "recencyHours",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "applyRecencyToChildren",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 718
+    },
+    "ChannelSectionSupport": {
+      "name": "ChannelSectionSupport",
+      "extension": false,
+      "desc": "Whether a channel supports a given section semantic ID | CMS API",
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "0"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "tagUUID",
+          "type": "String!",
+          "desc": "The UUID of the Tag (TagV2) that was checked",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isSupported",
+          "type": "Boolean",
+          "desc": "Whether the requested semanticID is one this channel renders now or later. Null means the channel lookup failed — treat as allow, do not block the programmer.",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "supportedSemanticIDs",
+          "type": "[SemanticID!]",
+          "desc": "Every section this channel renders now or later. Null means the lookup failed. An empty list is a real answer: the tag has no channel, or the channel has no sections.",
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 725
+    },
+    "ChannelStreamMetaData": {
+      "name": "ChannelStreamMetaData",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"id\""
+          }
+        },
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "semanticID",
+          "type": "SemanticID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tagUUID",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "weight",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 739
+    },
+    "Component": {
+      "name": "Component",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        },
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"type\""
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "type",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "weight",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "headline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "subheadline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "startTime",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "endTime",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "link",
+          "type": "Link",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "format",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "orientation",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isFavoriteTeam",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "image",
+          "type": "Image",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "images",
+          "type": "[ImageWithStyle]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "content",
+          "type": "[Content]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 747
+    },
+    "ComponentEdge": {
+      "name": "ComponentEdge",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "cursor",
+          "type": "ComponentCursor!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "node",
+          "type": "Component!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 767
+    },
+    "ComponentsConnection": {
+      "name": "ComponentsConnection",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "totalCount",
+          "type": "Int!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "edges",
+          "type": "[ComponentEdge!]!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "pageInfo",
+          "type": "PageInfo!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 772
+    },
+    "ConfigJson": {
+      "name": "ConfigJson",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"_id\""
+          }
+        },
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "schemaVersion",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tenant",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cmsId",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "created",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "changed",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uri",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "jsonBlob",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 778
+    },
+    "Content": {
+      "name": "Content",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "hashKey",
+          "args": {
+            "from": "[\"allowedTypes\", \"filters\", \"sort\", \"series\", \"event\", \"liveChannel\", \"league\", \"tournament\", \"team\", \"clip\"]"
+          }
+        },
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"hash\""
+          }
+        },
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "hash",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "weight",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "allowedTypes",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "filters",
+          "type": "ContentFilters",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "sort",
+          "type": "ContentSort",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "clip",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"This field will be removed. Please use the \\\"clips\\\" (plural) field to get Video entity data\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "event",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"This field is deprecated. Please use the \\\"events\\\" (plural) field to get the full Event entity\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "liveStream",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "league",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tournament",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"This field is deprecated. Please use the \\\"tournaments\\\" (plural) field to get the full Tournament entity\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "team",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"This field is deprecated. Please use the \\\"teams\\\" (plural) field to get the full Competitor entity\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "product",
+          "type": "[Product]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "form",
+          "type": "ContentForm",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "show",
+          "type": "ContentShow",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "image",
+          "type": "Image",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "item",
+          "type": "Item",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "stream",
+          "type": "StreamMetaData",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "channelStream",
+          "type": "ChannelStreamMetaData",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "clips",
+          "type": "[Video]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 793
+    },
+    "ContentBrand": {
+      "name": "ContentBrand",
+      "extension": false,
+      "desc": "The Brand or Source for content. Primarily for External Articles",
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"source\""
+          }
+        },
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "86400"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "tenant",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cmsId",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isDeleted",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "brandSourceUrls",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPartner",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "logos",
+          "type": "[ImageWithStyle]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "name",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "source",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 816
+    },
+    "ContentFilters": {
+      "name": "ContentFilters",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "isFavoriteTeam",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "maxItems",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "status",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "timeWindow",
+          "type": "[Float]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "shows",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "collections",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tags",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 831
+    },
+    "ContentForm": {
+      "name": "ContentForm",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "element",
+          "type": "FormElement",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 842
+    },
+    "ContentShow": {
+      "name": "ContentShow",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "image",
+          "type": "Image",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "weight",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 846
+    },
+    "ContentSort": {
+      "name": "ContentSort",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "field",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "order",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 854
+    },
+    "Credit": {
+      "name": "Credit",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "billingOrders",
+          "type": "[BillingOrder]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "personId",
+          "type": "ID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "role",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 859
+    },
+    "Element": {
+      "name": "Element",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "content",
+          "type": "ElementContent",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "contentType",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "order",
+          "type": "Int",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 866
+    },
+    "ElementContent": {
+      "name": "ElementContent",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "html",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "media",
+          "type": "VideoV2",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "image",
+          "type": "Image",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "url",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "wordCount",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 872
+    },
+    "FollowingMetadata": {
+      "name": "FollowingMetadata",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"uuid\""
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "primaryLabel",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "secondaryLabel",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "chipLabel",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "categoryLogo",
+          "type": "Image",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 880
+    },
+    "FormElement": {
+      "name": "FormElement",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "weight",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "headline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "options",
+          "type": "JSON",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 888
+    },
+    "Grouping": {
+      "name": "Grouping",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "header",
+          "type": "GroupingHeader",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "components",
+          "type": "[ChannelComponent]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 896
+    },
+    "GroupingHeader": {
+      "name": "GroupingHeader",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        },
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"id slug\""
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isDefault",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isDomesticOnly",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "applicableGameStates",
+          "type": "[GameState]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "image",
+          "type": "Image",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "associatedTags",
+          "type": "[TagV2]",
+          "desc": "Optional list of TagV2 associated with this GroupingHeader. Used to link a community tag to a channel component grouping via TagV2.slug.",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "slug",
+          "type": "String",
+          "desc": "GameCast slug for this GroupingHeader",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "gameStartTime",
+          "type": "Date",
+          "desc": "GameCast start time for this GroupingHeader",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "gameEndTime",
+          "type": "Date",
+          "desc": "GameCast end time for this GroupingHeader",
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 901
+    },
+    "Identifier": {
+      "name": "Identifier",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "namespace",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 920
+    },
+    "Image": {
+      "name": "Image",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "url",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "alt",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "width",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "height",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "focalPointX",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "focalPointY",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "accreditation",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "caption",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "copyright",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 925
+    },
+    "ImageWithStyle": {
+      "name": "ImageWithStyle",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "image",
+          "type": "Image",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "style",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 938
+    },
+    "Item": {
+      "name": "Item",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "headline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "subheadline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "style",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "link",
+          "type": "Link",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "startTime",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "endTime",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "images",
+          "type": "[ImageWithStyle]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 945
+    },
+    "Limitation": {
+      "name": "Limitation",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "adPlacement",
+          "type": "AllowAll",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "audioLanguage",
+          "type": "AllowAll",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "technicalQuality",
+          "type": "AllowAll",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "textLanguage",
+          "type": "AllowAll",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 957
+    },
+    "Link": {
+      "name": "Link",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "uri",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "text",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 964
+    },
+    "LiveActivityRelatedTags": {
+      "name": "LiveActivityRelatedTags",
+      "extension": false,
+      "desc": "Team tags whose logos iOS preloads for a Live Activity subscription | CMS API",
+      "directives": [],
+      "fields": [
+        {
+          "name": "tags",
+          "type": "[TagV2!]!",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "cacheControl",
+              "args": {
+                "inheritMaxAge": "true"
+              }
+            }
+          ]
+        }
+      ],
+      "startLine": 970
+    },
+    "LiveBlog": {
+      "name": "LiveBlog",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "isLive",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "cacheControl",
+              "args": {
+                "maxAge": "5"
+              }
+            }
+          ]
+        },
+        {
+          "name": "coverageStart",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "coverageEnd",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "liveBannerText",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "liveBannerShortText",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 977
+    },
+    "Localization": {
+      "name": "Localization",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "value",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 985
+    },
+    "Media": {
+      "name": "Media",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "image",
+          "type": "Image",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "clip",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 990
+    },
+    "Menu": {
+      "name": "Menu",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "schemaVersion",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tenant",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cmsId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "language",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "id",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "links",
+          "type": "[MenuLinks]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 996
+    },
+    "MenuLinks": {
+      "name": "MenuLinks",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "text",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "url",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "weight",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tagGroups",
+          "type": "[TagGroup]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tags",
+          "type": "[TagV2]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "options",
+          "type": "MenuOptions",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "children",
+          "type": "[MenuLinks]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1009
+    },
+    "MenuOptions": {
+      "name": "MenuOptions",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "target",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "expanded",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "images",
+          "type": "[ImageWithStyle]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "routes",
+          "type": "[MenuRoutes]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "attributes",
+          "type": "MenuOptionsAttributes",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1020
+    },
+    "MenuOptionsAttributes": {
+      "name": "MenuOptionsAttributes",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "title",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "class",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1029
+    },
+    "MenuRoutes": {
+      "name": "MenuRoutes",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1034
+    },
+    "Offering": {
+      "name": "Offering",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "contentClass",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "contentId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "editId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "cacheControl",
+              "args": {
+                "maxAge": "10"
+              }
+            }
+          ]
+        },
+        {
+          "name": "actions",
+          "type": "Action",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "alternateIds",
+          "type": "[Identifier]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "appNames",
+          "type": "VideoAppName",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "brands",
+          "type": "[Brand]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "limitations",
+          "type": "Limitation",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "packages",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "platforms",
+          "type": "AllowAll",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "productLines",
+          "type": "[ProductLine]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "territories",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "startDate",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "createdDateTime",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "endDate",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "firstAvailableDate",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "lastModifiedDateTime",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1041
+    },
+    "Page": {
+      "name": "Page",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"_id\""
+          }
+        },
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "schemaVersion",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tenant",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cmsId",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uri",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "headline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "body",
+          "type": "PageBody",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "created",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "changed",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "metatags",
+          "type": "[PageMetatags]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "components",
+          "type": "[Component]",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"This field will be removed. Please use the \\\"componentsConnection\\\" field which provides support for component pagination\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "_id",
+          "type": "MongoID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "componentsConnection",
+          "type": "ComponentsConnection!",
+          "desc": null,
+          "args": [
+            {
+              "name": "before",
+              "type": "ComponentCursor",
+              "required": false,
+              "nonNull": false,
+              "default": null,
+              "desc": null
+            },
+            {
+              "name": "after",
+              "type": "ComponentCursor",
+              "required": false,
+              "nonNull": false,
+              "default": null,
+              "desc": null
+            },
+            {
+              "name": "first",
+              "type": "Int",
+              "required": false,
+              "nonNull": false,
+              "default": null,
+              "desc": null
+            },
+            {
+              "name": "last",
+              "type": "Int",
+              "required": false,
+              "nonNull": false,
+              "default": null,
+              "desc": null
+            }
+          ],
+          "directives": []
+        }
+      ],
+      "startLine": 1062
+    },
+    "PageBody": {
+      "name": "PageBody",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "value",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "summary",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "format",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1082
+    },
+    "PageInfo": {
+      "name": "PageInfo",
+      "extension": false,
+      "desc": "  PageInfo in this context provides metadata for **pagination** It is not related to the Page type.",
+      "directives": [
+        {
+          "name": "shareable",
+          "args": {}
+        },
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "hasNextPage",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "hasPreviousPage",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "startCursor",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "endCursor",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1089
+    },
+    "PageMetatags": {
+      "name": "PageMetatags",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "type",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "content",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1098
+    },
+    "Playlist": {
+      "name": "Playlist",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "schemaVersion",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tenant",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cmsId",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "headline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "created",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "changed",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tagging",
+          "type": "Tagging",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "media",
+          "type": "[Media]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1105
+    },
+    "Product": {
+      "name": "Product",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "weight",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "productId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cta",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "price",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "headline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "subHeadline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "disclaimer",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPayPalEnabled",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1122
+    },
+    "ProductLine": {
+      "name": "ProductLine",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "id",
+          "type": "Identifier",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "label",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1134
+    },
+    "Program": {
+      "name": "Program",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "entityClass",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "entityType",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "titles",
+          "type": "[VideoTitle]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "alternateIds",
+          "type": "[Identifier]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "credits",
+          "type": "[Credit]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "ratings",
+          "type": "[Rating]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "taxonomyReferenceGroups",
+          "type": "[TaxonomyReferenceGroup]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "createdDateTime",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "lastModifiedDateTime",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1139
+    },
+    "Rating": {
+      "name": "Rating",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "classifier",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "contentDescriptors",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "ratingAuthority",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1152
+    },
+    "Slide": {
+      "name": "Slide",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "Int",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "slideNumber",
+          "type": "Int",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "featuredMedia",
+          "type": "Element!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "elements",
+          "type": "[Element]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPinned",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1158
+    },
+    "SocialMediaHandle": {
+      "name": "SocialMediaHandle",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "platform",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "handle",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1169
+    },
+    "StreamMetaData": {
+      "name": "StreamMetaData",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"id\""
+          }
+        },
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "headline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "subtype",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "weight",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1174
+    },
+    "Tagging": {
+      "name": "Tagging",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "events",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tags",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "competitors",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "shows",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1182
+    },
+    "TagGroup": {
+      "name": "TagGroup",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "schemaVersion",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isDeleted",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "inaccessible",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "tenant",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cmsId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "slug",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "displayName",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "children",
+          "type": "[TagV2]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "type",
+          "type": "EnumTagGroupType!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1190
+    },
+    "TagV2": {
+      "name": "TagV2",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"uuid\""
+          }
+        },
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"slug\""
+          }
+        },
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"hash\""
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "schemaVersion",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isDeleted",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "inaccessible",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "tenant",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cmsId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "foreignId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "slug",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "type",
+          "type": "TagTypeV2",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "displayName",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "shortName",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "abbreviation",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "eyebrow",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "ticketLink",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isChannel",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isFeatured",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "gameStatus",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "channelState",
+          "type": "EnumTagV2ChannelState",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "logo",
+          "type": "Image",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "followingMetadata",
+          "type": "FollowingMetadata",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "shareable",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "startTime",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "endTime",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "changed",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"use field updatedAt which is a correctly typed Date\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "root",
+          "type": "TagV2",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "parent",
+          "type": "TagV2",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "parents",
+          "type": "[TagV2]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "children",
+          "type": "[TagV2]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "colorPrimary",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "colorSecondary",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isVisibleContentTool",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isVisibleProgrammingTool",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "creatorTier",
+          "type": "CreatorTier",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tagline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tagline2",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "sortBy",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "excludeFromMenus",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "gameEventId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "hideFromApp",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "hash",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "watchInfo",
+          "type": "[WatchInfo]",
+          "desc": null,
+          "args": [
+            {
+              "name": "providerName",
+              "type": "String",
+              "required": false,
+              "nonNull": false,
+              "default": null,
+              "desc": "Optionally specify a specific affiliate to return. If omitted all affiliates will be returned"
+            }
+          ],
+          "directives": []
+        },
+        {
+          "name": "menu",
+          "type": "Menu",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "locationRelatedTags",
+          "type": "[TagV2]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "supportedSemanticIDs",
+          "type": "[SemanticID!]",
+          "desc": "Section IDs the tag's channel supports (top-level + nested grouping components). Null = lookup failed (treat as allow); empty = no channel/sections.",
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1205
+    },
+    "TagV2Connection": {
+      "name": "TagV2Connection",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "totalCount",
+          "type": "Int!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "edges",
+          "type": "[TagV2Edge!]!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "pageInfo",
+          "type": "PageInfo!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1263
+    },
+    "TagV2Edge": {
+      "name": "TagV2Edge",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "cursor",
+          "type": "ComponentCursor!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "node",
+          "type": "TagV2!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1269
+    },
+    "TagV2SearchConnection": {
+      "name": "TagV2SearchConnection",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "totalFound",
+          "type": "Int!",
+          "desc": "Total number of items found by the search",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "totalReturned",
+          "type": "Int!",
+          "desc": "Total number of items returned in this page",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "edges",
+          "type": "[TagV2SearchEdge!]!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "pageInfo",
+          "type": "PageInfo!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1274
+    },
+    "TagV2SearchEdge": {
+      "name": "TagV2SearchEdge",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "cursor",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "node",
+          "type": "TagV2!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1283
+    },
+    "TaxonomyReference": {
+      "name": "TaxonomyReference",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "taxonomyId",
+          "type": "Identifier",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1288
+    },
+    "TaxonomyReferenceGroup": {
+      "name": "TaxonomyReferenceGroup",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "kind",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "taxonomyReferences",
+          "type": "[TaxonomyReference]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1292
+    },
+    "TaxonomyTerm": {
+      "name": "TaxonomyTerm",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "schemaVersion",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tenant",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cmsId",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "id",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "parentId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "created",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "changed",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "sportsRadarId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tournamentId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "year",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "image",
+          "type": "Image",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1297
+    },
+    "Tweet": {
+      "name": "Tweet",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"id\"",
+            "resolvable": "false"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1318
+    },
+    "Video": {
+      "name": "Video",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"_id\""
+          }
+        },
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "schemaVersion",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tenant",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cmsId",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "thumbnail",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "mediaId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "headline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "subHeadline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "duration",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cardLabel",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "sortDate",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "collectionName",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "episodeNumber",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tagging",
+          "type": "Tagging",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "created",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "changed",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1322
+    },
+    "VideoAppName": {
+      "name": "VideoAppName",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "allowValues",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1345
+    },
+    "VideoTitle": {
+      "name": "VideoTitle",
+      "extension": false,
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "localizations",
+          "type": "[Localization]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "scope",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1349
+    },
+    "VideoV2": {
+      "name": "VideoV2",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"eventId\""
+          }
+        },
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"hash\""
+          }
+        },
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "30"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "schemaVersion",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isDeleted",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "inaccessible",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "tenant",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "cmsId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "uuid",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "eventId",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "headline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "subHeadline",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "playable",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "durationSeconds",
+          "type": "Float",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "height",
+          "type": "Int",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "width",
+          "type": "Int",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "contentType",
+          "type": "VideoContentType",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "videoSource",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "videoType",
+          "type": "VideoType",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "videoState",
+          "type": "VideoState",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "cacheControl",
+              "args": {
+                "maxAge": "10"
+              }
+            }
+          ]
+        },
+        {
+          "name": "isPtScheduled",
+          "type": "Boolean",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "program",
+          "type": "Program",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "offering",
+          "type": "Offering",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "deliverableImage",
+          "type": "Image",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tags",
+          "type": "[TagV2]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "createdDateTime",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"use field createdAt which is a correctly typed Date\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "lastModifiedDateTime",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"use field updatedAt which is a correctly typed Date\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "created",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "inaccessible",
+              "args": {}
+            },
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"use field createdAt\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "changed",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "inaccessible",
+              "args": {}
+            },
+            {
+              "name": "deprecated",
+              "args": {
+                "reason": "\"use field updatedAt\""
+              }
+            }
+          ]
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "_id",
+          "type": "MongoID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "hash",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1355
+    },
+    "VideoV2TagData": {
+      "name": "VideoV2TagData",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "uuid",
+          "type": "String!",
+          "desc": "List of tags on a given VideoV2",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "type",
+          "type": "TagTypeV2!",
+          "desc": "The type of tag for the associated id",
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1390
+    },
+    "VideoV2TagIds": {
+      "name": "VideoV2TagIds",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "inheritMaxAge": "true"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "eventId",
+          "type": "String!",
+          "desc": "VideoV2 eventId",
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "tagData",
+          "type": "[VideoV2TagData]",
+          "desc": "Ordered list of tag UUIDs associated with the video",
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1397
+    },
+    "WatchInfo": {
+      "name": "WatchInfo",
+      "extension": false,
+      "desc": "Returns Affiliate TV Link information for Games/Events\nif any are configured for a given GameCast tag/channel",
+      "directives": [
+        {
+          "name": "cacheControl",
+          "args": {
+            "maxAge": "28800"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "url",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "text",
+          "type": "[String]",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "logoUrl",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        }
+      ],
+      "startLine": 1404
+    },
+    "Tag": {
+      "name": "Tag",
+      "extension": true,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"id\""
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "permalink",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "external",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "root",
+          "type": "Tag",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "external",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "menu",
+          "type": "Menu",
+          "desc": null,
+          "args": [
+            {
+              "name": "tenant",
+              "type": "Tenant!",
+              "required": true,
+              "nonNull": true,
+              "default": null,
+              "desc": null
+            }
+          ],
+          "directives": [
+            {
+              "name": "requires",
+              "args": {
+                "fields": "\"permalink root { permalink }\""
+              }
+            }
+          ]
+        }
+      ],
+      "startLine": 1590
+    },
+    "ScoresLeague": {
+      "name": "ScoresLeague",
+      "extension": true,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"id\""
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "slug",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "external",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "tagV2",
+          "type": "TagV2",
+          "desc": null,
+          "args": [
+            {
+              "name": "tenant",
+              "type": "Tenant!",
+              "required": true,
+              "nonNull": true,
+              "default": null,
+              "desc": null
+            }
+          ],
+          "directives": [
+            {
+              "name": "requires",
+              "args": {
+                "fields": "\"slug\""
+              }
+            }
+          ]
+        }
+      ],
+      "startLine": 1597
+    },
+    "ScoresGame": {
+      "name": "ScoresGame",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"id\""
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "gamecast",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "external",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "gamecastTag",
+          "type": "TagV2",
+          "desc": "Returns the tag for a given game's gamecast slug",
+          "args": [
+            {
+              "name": "tenant",
+              "type": "Tenant!",
+              "required": true,
+              "nonNull": true,
+              "default": null,
+              "desc": null
+            }
+          ],
+          "directives": [
+            {
+              "name": "requires",
+              "args": {
+                "fields": "\"gamecast\""
+              }
+            }
+          ]
+        }
+      ],
+      "startLine": 1603
+    },
+    "ExternalArticle": {
+      "name": "ExternalArticle",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"id\""
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "source",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "external",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "providerName",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "external",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "brand",
+          "type": "ContentBrand",
+          "desc": null,
+          "args": [
+            {
+              "name": "tenant",
+              "type": "Tenant!",
+              "required": true,
+              "nonNull": true,
+              "default": null,
+              "desc": null
+            }
+          ],
+          "directives": [
+            {
+              "name": "requires",
+              "args": {
+                "fields": "\"source providerName\""
+              }
+            }
+          ]
+        }
+      ],
+      "startLine": 1610
+    },
+    "ScoresEvent": {
+      "name": "ScoresEvent",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"id\""
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "gamecast",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "external",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "gamecastTag",
+          "type": "TagV2",
+          "desc": "Returns the tag for a given event's gamecast slug",
+          "args": [
+            {
+              "name": "tenant",
+              "type": "Tenant!",
+              "required": true,
+              "nonNull": true,
+              "default": null,
+              "desc": null
+            }
+          ],
+          "directives": [
+            {
+              "name": "requires",
+              "args": {
+                "fields": "\"gamecast\""
+              }
+            }
+          ]
+        }
+      ],
+      "startLine": 1617
+    },
+    "ModuleMetaData": {
+      "name": "ModuleMetaData",
+      "extension": false,
+      "desc": null,
+      "directives": [
+        {
+          "name": "key",
+          "args": {
+            "fields": "\"hash\""
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "hash",
+          "type": "String!",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "videoContentId",
+          "type": "String",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "external",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "tenant",
+          "type": "Tenant",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "external",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "name": "brand",
+          "type": "ContentBrand",
+          "desc": null,
+          "args": [],
+          "directives": []
+        },
+        {
+          "name": "author",
+          "type": "TagV2",
+          "desc": null,
+          "args": [],
+          "directives": [
+            {
+              "name": "requires",
+              "args": {
+                "fields": "\"videoContentId tenant\""
+              }
+            },
+            {
+              "name": "override",
+              "args": {
+                "from": "\"content-modules-api\""
+              }
+            },
+            {
+              "name": "cacheControl",
+              "args": {
+                "maxAge": "300"
+              }
+            }
+          ]
+        }
+      ],
+      "startLine": 1630
+    }
+  },
+  "inputs": {
+    "ArticleFindManyParametersInput": {
+      "name": "ArticleFindManyParametersInput",
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "query",
+          "type": "String",
+          "nonNull": false,
+          "default": null,
+          "desc": "The term to search for.\n\nRequires a minimum of 3 characters to start getting results.\n\nSupports passing (1) \"OR/AND\" boolean operator in queries.\n\n(example OR: \"nba OR nfl\") (example AND: \"coach AND LeBron\")"
+        },
+        {
+          "name": "tagUUIDList",
+          "type": "[String!]",
+          "nonNull": false,
+          "default": null,
+          "desc": "List of tag UUIDs to apply to the search. Multiple UUIDs will be treated as an *OR* operation"
+        },
+        {
+          "name": "authorTagUUID",
+          "type": "String",
+          "nonNull": false,
+          "default": null,
+          "desc": "Filter search results to articles authored by the provided author tag UUID"
+        },
+        {
+          "name": "type",
+          "type": "ArticleType",
+          "nonNull": false,
+          "default": null,
+          "desc": "Filter search results to ARTICLE or SLIDESHOW types"
+        },
+        {
+          "name": "createdDateRange",
+          "type": "DateRangeFilter",
+          "nonNull": false,
+          "default": null,
+          "desc": "Filter search results by a date range of when the articles were created.\n\nThe range is inclusive of the dates provided (ie. >= <=)"
+        },
+        {
+          "name": "updatedDateRange",
+          "type": "DateRangeFilter",
+          "nonNull": false,
+          "default": null,
+          "desc": "Filter search results by a date range of when the articles were updated.\n\nThe range is inclusive of the dates provided (ie. >= <=)"
+        },
+        {
+          "name": "publishedDateRange",
+          "type": "DateRangeFilter",
+          "nonNull": false,
+          "default": null,
+          "desc": "Filter search results by a date range of when the articles were published.\n\nThe range is inclusive of the dates provided (ie. >= <=)"
+        }
+      ]
+    },
+    "ContentLibrarySearchParametersInput": {
+      "name": "ContentLibrarySearchParametersInput",
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "query",
+          "type": "String",
+          "nonNull": false,
+          "default": null,
+          "desc": "The term to search for.\n\nRequires a minimum of 3 characters to start getting results.\n\nSupports passing (1) \"OR/AND\" boolean operator in queries.\n\n(example OR: \"nba OR nfl\") (example AND: \"coach AND LeBron\")"
+        },
+        {
+          "name": "tagUUIDList",
+          "type": "[String!]",
+          "nonNull": false,
+          "default": null,
+          "desc": "List of tag UUIDs to apply to the search. Multiple UUIDs will be treated as an *OR* operation"
+        },
+        {
+          "name": "contentTypeFilter",
+          "type": "[ContentSearchType!]",
+          "nonNull": false,
+          "default": null,
+          "desc": "Filter search results to specific content types"
+        },
+        {
+          "name": "sourceType",
+          "type": "SearchSource",
+          "nonNull": false,
+          "default": null,
+          "desc": "Provides the ability to search on specific source fields."
+        },
+        {
+          "name": "videoContentTypeFilter",
+          "type": "VideoContentTypeFilter",
+          "nonNull": false,
+          "default": null,
+          "desc": "Filter VideoV2 search results by whether or not a video is full length or a clip"
+        },
+        {
+          "name": "isPtScheduled",
+          "type": "Boolean",
+          "nonNull": false,
+          "default": null,
+          "desc": "Whether or not the content should be scheduled in the Programming Tool"
+        },
+        {
+          "name": "createdDateRange",
+          "type": "DateRangeFilter",
+          "nonNull": false,
+          "default": null,
+          "desc": "Filter search results by a date range of when the content was created.\n\nThe range is inclusive of the dates provided (ie. >= <=)"
+        },
+        {
+          "name": "useFullTextSearch",
+          "type": "Boolean",
+          "nonNull": false,
+          "default": null,
+          "desc": "Toggle using either parital-text match (ie. autocomplete) or full-text match.\nA different search algorithm will be run depending on this flag.\nPartial-Text match (ie. autocomplete) is the default."
+        }
+      ]
+    },
+    "ContentLibrarySortParametersInput": {
+      "name": "ContentLibrarySortParametersInput",
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "created",
+          "type": "ContentLibrarySortDirection",
+          "nonNull": false,
+          "default": null,
+          "desc": "sort by the date the content was created. (sorts on field createdAt)"
+        },
+        {
+          "name": "changed",
+          "type": "ContentLibrarySortDirection",
+          "nonNull": false,
+          "default": null,
+          "desc": "sort by the date the content was last updated. (sorts on field updatedAt)"
+        },
+        {
+          "name": "title",
+          "type": "ContentLibrarySortDirection",
+          "nonNull": false,
+          "default": null,
+          "desc": "sort by the title of content"
+        }
+      ]
+    },
+    "DateRangeFilter": {
+      "name": "DateRangeFilter",
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "high",
+          "type": "Date",
+          "nonNull": false,
+          "default": null,
+          "desc": "Upper value of the createdDateRange.\n\nMust be an ISODate. The format is YYYY-MM-DD HH:MM.SS.millis (ex. 2024-07-01T00:00:00.000Z)"
+        },
+        {
+          "name": "low",
+          "type": "Date",
+          "nonNull": false,
+          "default": null,
+          "desc": "Lower value of the createdDateRange.\n\nMust be an ISODate. The format is YYYY-MM-DD HH:MM.SS.millis (ex. 2024-04-01T00:00:00.000Z)"
+        }
+      ]
+    },
+    "FindTagGroupInput": {
+      "name": "FindTagGroupInput",
+      "desc": null,
+      "directives": [
+        {
+          "name": "oneOf",
+          "args": {}
+        }
+      ],
+      "fields": [
+        {
+          "name": "uuid",
+          "type": "String",
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "slug",
+          "type": "String",
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        }
+      ]
+    },
+    "PageComponentFiltersInput": {
+      "name": "PageComponentFiltersInput",
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "team",
+          "type": "String",
+          "nonNull": false,
+          "default": null,
+          "desc": "Filter Page Components by a User's favorite Team. Value passed should be **sportradar_id** (ex. `sr:competitor:1234`)"
+        }
+      ]
+    },
+    "PaginationControlInput": {
+      "name": "PaginationControlInput",
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "after",
+          "type": "ComponentCursor",
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "before",
+          "type": "ComponentCursor",
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "first",
+          "type": "Int",
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "last",
+          "type": "Int",
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        }
+      ]
+    },
+    "TagByTypeSearchParamsInput": {
+      "name": "TagByTypeSearchParamsInput",
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "from",
+          "type": "String",
+          "nonNull": false,
+          "default": null,
+          "desc": "Lower bound (inclusive) for filtering by the sortBy field"
+        },
+        {
+          "name": "to",
+          "type": "String",
+          "nonNull": false,
+          "default": null,
+          "desc": "Upper bound (inclusive) for filtering by the sortBy field"
+        }
+      ]
+    },
+    "TagByTypeSortParamsInput": {
+      "name": "TagByTypeSortParamsInput",
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "sortBy",
+          "type": "ContentLibrarySortDirection",
+          "nonNull": false,
+          "default": null,
+          "desc": "Sort by the sortBy field"
+        },
+        {
+          "name": "displayName",
+          "type": "ContentLibrarySortDirection",
+          "nonNull": false,
+          "default": null,
+          "desc": "Sort by tag displayName"
+        },
+        {
+          "name": "created",
+          "type": "ContentLibrarySortDirection",
+          "nonNull": false,
+          "default": null,
+          "desc": "Sort by createdAt"
+        },
+        {
+          "name": "changed",
+          "type": "ContentLibrarySortDirection",
+          "nonNull": false,
+          "default": null,
+          "desc": "Sort by updatedAt"
+        }
+      ]
+    },
+    "TagSearchParamsInput": {
+      "name": "TagSearchParamsInput",
+      "desc": null,
+      "directives": [],
+      "fields": [
+        {
+          "name": "term",
+          "type": "String!",
+          "nonNull": true,
+          "default": null,
+          "desc": "Term or characters to search for.\n\nRequires a minimum of 2 characters to start getting results."
+        },
+        {
+          "name": "isVisibleInContentTool",
+          "type": "Boolean",
+          "nonNull": false,
+          "default": null,
+          "desc": "Whether or not the tag should be visible in the Content Tool"
+        },
+        {
+          "name": "isVisibleInProgrammingTool",
+          "type": "Boolean",
+          "nonNull": false,
+          "default": null,
+          "desc": "Whether or not the tag should be visible in the Programming Tool"
+        },
+        {
+          "name": "isChannel",
+          "type": "Boolean",
+          "nonNull": false,
+          "default": null,
+          "desc": "Filter search results to only Tags that have a Channel"
+        }
+      ]
+    },
+    "TagsQueryInput": {
+      "name": "TagsQueryInput",
+      "desc": null,
+      "directives": [
+        {
+          "name": "oneOf",
+          "args": {}
+        }
+      ],
+      "fields": [
+        {
+          "name": "uuids",
+          "type": "[String!]",
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        },
+        {
+          "name": "slugs",
+          "type": "[String!]",
+          "nonNull": false,
+          "default": null,
+          "desc": null
+        }
+      ]
+    },
+    "VideoFiltersInput": {
+      "name": "VideoFiltersInput",
+      "desc": "Passing multiple filter values is currently **not supported**",
+      "directives": [],
+      "fields": [
+        {
+          "name": "team",
+          "type": "String",
+          "nonNull": false,
+          "default": null,
+          "desc": "Provides the ability to filter video clips to a specific Team. Value passed should be the **sportradar_id** (ex. `sr:competitor:1234`)"
+        },
+        {
+          "name": "event",
+          "type": "String",
+          "nonNull": false,
+          "default": null,
+          "desc": "Provides the ability to filter video clips to a specific Event. Value passed should be the **sportradar_id** (ex. `sr:match:1234`)"
+        }
+      ]
+    }
+  },
+  "enums": {
+    "CacheControlScope": {
+      "values": [
+        "PUBLIC",
+        "PRIVATE"
+      ],
+      "desc": null
+    },
+    "ArticleType": {
+      "values": [
+        "ARTICLE",
+        "SLIDESHOW"
+      ],
+      "desc": null
+    },
+    "ChannelType": {
+      "values": [
+        "League",
+        "SmallTeam",
+        "PopularTeam",
+        "Interest",
+        "GameCast",
+        "Home",
+        "Following",
+        "FollowingAddTags",
+        "Alerts",
+        "Discovery",
+        "Creator",
+        "User",
+        "Onboarding",
+        "OnboardingAddTags",
+        "Scores",
+        "Experts"
+      ],
+      "desc": null
+    },
+    "ContentLibrarySortDirection": {
+      "values": [
+        "ASC",
+        "DESC"
+      ],
+      "desc": null
+    },
+    "ContentSearchType": {
+      "values": [
+        "Article",
+        "Tweet",
+        "VideoV2"
+      ],
+      "desc": null
+    },
+    "CreatorTier": {
+      "values": [
+        "Platinum",
+        "Gold",
+        "Silver",
+        "Bronze"
+      ],
+      "desc": null
+    },
+    "EnumTagGroupType": {
+      "values": [
+        "Suggested",
+        "Location",
+        "Programming",
+        "League"
+      ],
+      "desc": null
+    },
+    "EnumTagV2ChannelState": {
+      "values": [
+        "PreGame",
+        "LiveGame",
+        "PostGame",
+        "Standard"
+      ],
+      "desc": null
+    },
+    "GameState": {
+      "values": [
+        "PreGame",
+        "LiveGame",
+        "PostGame",
+        "Standard"
+      ],
+      "desc": null
+    },
+    "LiveActivityRelatedTagsScope": {
+      "values": [
+        "GAMECAST",
+        "RELATED"
+      ],
+      "desc": null
+    },
+    "SearchSource": {
+      "values": [
+        "TITLE",
+        "USERNAME",
+        "XPOST",
+        "XAUTHOR"
+      ],
+      "desc": null
+    },
+    "SemanticID": {
+      "values": [
+        "StatsGamecast",
+        "StatsScoreboard",
+        "StatsScorecard",
+        "StatsBetting",
+        "StatsVenue",
+        "StatsInjuryReport",
+        "StatsLiveOdds",
+        "StatsSeasonPerformance",
+        "StatsLeagueRankings",
+        "StatsGameInfo",
+        "StatsPreviousMeetings",
+        "StatsLineScore",
+        "StatsPlayPreview",
+        "StatsPlaySummary",
+        "StatsMatchTimeline",
+        "StatsDriveChart",
+        "StatsBaseball",
+        "StatsPlays",
+        "StatsGameStats",
+        "StatsTeamComparison",
+        "StatsOdds",
+        "StatsSeasonLeaders",
+        "StatsPlayersOnIce",
+        "StatsHockeyGameState",
+        "StatsPitchingInfo",
+        "StatsLineup",
+        "StatsSubstitutions",
+        "StatsStandings",
+        "StatsScores",
+        "StatsSchedule",
+        "StatsMoneyline",
+        "StatsTotalPoints",
+        "StatsSpread",
+        "StatsScoringPlays",
+        "StatsDrawNoBet",
+        "Header",
+        "UserHeader",
+        "SearchBar",
+        "Chat",
+        "ExternalLink",
+        "TrendingClips",
+        "Ads",
+        "TagFollowing",
+        "TagRecommended",
+        "TagOnboarding",
+        "TagSearch",
+        "TagsInYourArea",
+        "TagGroupBySlug",
+        "ContentPremiumVideo",
+        "ContentSocialFeed",
+        "ContentCommunityFeed",
+        "ContentHighlights",
+        "ContentFullGameHighlights",
+        "ContentChannelFeed",
+        "ContentWhatsBuzzing",
+        "ContentTopHeadlines",
+        "ContentTrendingVideos",
+        "UgcFromTheFans",
+        "UgcFeed",
+        "UgcPosts",
+        "UgcComments",
+        "Dummy",
+        "AlertFollowingFeed",
+        "AlertActivitiesFeed",
+        "LiveAndUpcoming",
+        "LiveNow",
+        "LiveUpcoming",
+        "ContentHomeLandscape",
+        "ContentHomePortraitCollection",
+        "ContentHomeHeadlines",
+        "ContentHomeCommunityCollections",
+        "ContentShortGameHighlights",
+        "ContentTrendingBets",
+        "RecForYou",
+        "RecYouMightLike",
+        "RecCreatorsInYourCommunities",
+        "RecMostFollowedTeams",
+        "RecMostFollowedLeagues",
+        "RecTopInterests",
+        "RecTopCreators",
+        "RecRelatedCommunities",
+        "StatsPlayerStats",
+        "StatsScoresStrip",
+        "StatsThreeWayMoneyline",
+        "StatsHeadToHead",
+        "StatsPlayerProp",
+        "StatsPodium",
+        "StatsPodiumEntry",
+        "StatsRaceInfo",
+        "AffiliateWatchBanner"
+      ],
+      "desc": null
+    },
+    "SemanticType": {
+      "values": [
+        "AdsData",
+        "ContentModuleData",
+        "StatsData",
+        "SocialData",
+        "StatsPlaceholder",
+        "TagData",
+        "UserData",
+        "AlertData",
+        "Default",
+        "RecommendationData"
+      ],
+      "desc": null
+    },
+    "TagTypeV2": {
+      "values": [
+        "Conference",
+        "Creator",
+        "Division",
+        "Editor",
+        "Editorial",
+        "Event",
+        "GameCast",
+        "Interest",
+        "League",
+        "Page",
+        "Player",
+        "Person",
+        "Sport",
+        "Team"
+      ],
+      "desc": null
+    },
+    "TaxonomyType": {
+      "values": [
+        "seriesTaxonomy",
+        "showTaxonomy"
+      ],
+      "desc": null
+    },
+    "Tenant": {
+      "values": [
+        "aewGame",
+        "bleacherReport",
+        "estadioArgentina",
+        "estadioBrazil",
+        "estadioChile",
+        "ncaa"
+      ],
+      "desc": null
+    },
+    "VideoContentType": {
+      "values": [
+        "CONTENT_TYPE_UNSPECIFIED",
+        "CONTENT_TYPE_VOD",
+        "CONTENT_TYPE_LIVE",
+        "CONTENT_TYPE_FULL_EVENT_REPLAY",
+        "CONTENT_TYPE_START_OVER",
+        "CONTENT_TYPE_ADVERTISEMENT",
+        "CONTENT_TYPE_CLIP",
+        "CONTENT_TYPE_QUICKVOD"
+      ],
+      "desc": null
+    },
+    "VideoContentTypeFilter": {
+      "values": [
+        "FULL_LENGTH",
+        "CLIP"
+      ],
+      "desc": null
+    },
+    "VideoState": {
+      "values": [
+        "UPCOMING",
+        "LIVE",
+        "ENDED",
+        "VOD"
+      ],
+      "desc": null
+    },
+    "VideoType": {
+      "values": [
+        "VIDEO_TYPE_CLIP",
+        "VIDEO_TYPE_EPISODE",
+        "VIDEO_TYPE_LIVE",
+        "VIDEO_TYPE_MOVIE",
+        "VIDEO_TYPE_PROMO",
+        "VIDEO_TYPE_STANDALONE",
+        "VIDEO_TYPE_STANDALONE_EVENT",
+        "VIDEO_TYPE_TRAILER",
+        "VIDEO_TYPE_UNSPECIFIED"
+      ],
+      "desc": null
+    },
+    "Actions": {
+      "values": [
+        "CREATED",
+        "UPDATED",
+        "DELETED"
+      ],
+      "desc": null
+    }
+  },
+  "unions": {
+    "ContentLibrarySearchResult": [
+      "Article",
+      "VideoV2",
+      "Tweet"
+    ]
+  },
+  "directivesDefs": []
+}

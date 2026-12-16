@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/mamistry/github/sports-gsp-cms-api/.archify/architecture-cms-api-20261213-224148/candidate.json",
+    "sha256": "f6113371a40032ed8772ebef984b00796007a60f1e120132c6ec80b0d96a9182",
+    "bytes": 14470
+  },
+  "artifact": {
+    "path": "/Users/mamistry/github/sports-gsp-cms-api/.archify/architecture-cms-api-20261213-224148/cms-api-architecture.html",
+    "sha256": "3de057e4c0ab70f712b3cc27ff41ac39f673d421904f75b8343674cd97172f5e",
+    "bytes": 979571
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/Users/mamistry/github/sports-gsp-cms-api/.archify/architecture-cms-api-20261213-224148/cms-api-architecture.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v24.13.0, libuv 1.51.0, darwin; pid=14638, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/mamistry/github/sports-gsp-cms-api/.archify/architecture-cms-api-20261213-224148/cms-api-architecture.finalize.json",
+    "summaryReceipt": "/Users/mamistry/github/sports-gsp-cms-api/.archify/architecture-cms-api-20261213-224148/cms-api-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/Users/mamistry/github/sports-gsp-cms-api/.archify/architecture-cms-api-20261213-224148/cms-api-architecture.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4384,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}
