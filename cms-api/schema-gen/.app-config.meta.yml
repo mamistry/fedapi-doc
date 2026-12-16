@@ -1,0 +1,2 @@
+generate:
+  - { file: "src/@types/gspcms__app-config/index.d.ts" }

@@ -1,1 +1,11 @@
-/Users/mamistry/github/sports-gsp-cms-api/v1/.app-config.qa.yaml
+$extends: './.app-config.yaml'
+
+logLevel: 'debug'
+
+db:
+  supportsIamAuth: true
+  supportsMixedMongoCollections: true
+
+cacheInvalidation:
+  enabledTenants:
+    - br

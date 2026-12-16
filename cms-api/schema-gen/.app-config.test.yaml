@@ -1,1 +1,19 @@
-/Users/mamistry/github/sports-gsp-cms-api/v1/.app-config.test.yaml
+$extends: './.app-config.yaml'
+
+logLevel: 'debug'
+
+enableNewRelic: false
+
+tenants:
+  supportedTenants:
+    - test-tenant1
+    - test-tenant2
+
+cache:
+  supportsTls: false
+
+db:
+  supportsMixedMongoCollections: true
+
+affiliatesApi:
+  baseUrl: 'https://test.wmsports.io/cms-test/'

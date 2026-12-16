@@ -1,1 +1,69 @@
-/Users/mamistry/github/sports-gsp-cms-api/v1/.app-config.prod.yaml
+$extends: './.app-config.yaml'
+
+logLevel: 'error'
+
+playgroundEnabled: false
+
+db:
+  supportsIamAuth: true
+  supportsMixedMongoCollections: true
+
+tenants:
+  supportedTenants:
+    - br
+
+cacheInvalidation:
+  enabledTenants:
+    - br
+
+affiliatesApi:
+  baseUrl: 'https://sports-affiliate-adapter.us-east-1.sportsplatform.io/'
+
+# GSP-7306: tag-search priority UUIDs (PROD env).
+#
+# Magnitudes are inherited from the base `.app-config.yaml`; only the UUID
+# maps differ per env. Tags missing from PROD (CFB / CBB / WCBB leagues and
+# the World Football sub-leagues) gracefully degrade to plain text relevance.
+tagSearchPriorities:
+  # Top-level league tier (matched via `equals` on a tag's `root` field).
+  leagues:
+    '285ef354-70ab-425e-96a6-ce44c87478e9': 9000 # NFL
+    'c68d3335-4920-450a-828b-bda3c9e5c107': 8000 # NBA
+    'df7cc823-e513-498f-baf4-5ecc88852048': 7000 # MLB
+    'c55c5059-b8fe-490e-b621-86c88f8bcd69': 6000 # NHL
+    # CFB / CBB leagues not present in PROD.
+    '604da8ab-a025-497b-9147-a3b8d5c0a9ca': 3000 # World Football
+    # WCBB league not present in PROD.
+    'fb86efd7-f3d1-4e91-9b2d-04e851f1fff3': 5500 # WNBA (rev 22: promoted above CFB per product decision)
+    # G League teams fall back to `root` (NBA) for `_leagueRank`.
+    '1d325cfe-35de-4e29-806e-b3ca13c53f93': 100 # G League
+  # Division / sub-league tier (matched via `equals` on a tag's `parent` field).
+  divisions:
+    # CFB divisions (all 6 present in PROD)
+    '66144ac6-51d0-4f14-a001-69ab7d0a7906': 900 # SEC Football
+    '81162f4c-36d2-4823-b4c9-7208c86334bf': 800 # Big Ten Football
+    '62a1f44a-56bb-40e8-b808-3aaa96aba655': 700 # Big 12 Football
+    '8038d965-41df-40e7-bd94-2db14a61036a': 600 # ACC Football
+    '70582854-96f1-4f11-ae94-ac7291cab840': 500 # Pac-12 Football
+    '879d4292-efc3-4b88-bce2-8df18bb6673c': 400 # Independents Football
+    # CBB divisions (all 6 present in PROD)
+    'c1618811-8dd1-42f5-8320-9491883ac5f7': 900 # SEC Basketball
+    '91eda297-44d8-452e-9bdb-0d421f6c40ca': 800 # Big Ten Basketball
+    '762baea6-efa0-489a-b202-9bcaad2775f5': 700 # Big 12 Basketball
+    '7ebbffa5-3d5f-44f8-b760-e1341b1465e5': 600 # ACC Basketball
+    '57f679b2-0db9-4702-9442-99b1ba71d97f': 500 # Pac-12 Basketball
+    '1cebfbb5-ea66-45af-84b3-2ccefb2838a8': 400 # Independents Basketball
+    # World Football sub-leagues (all 5 present in PROD)
+    '47b143a8-ed6b-491c-800d-375884fedd64': 900 # EPL
+    '2aca37ec-454c-4171-8c99-9900eb5635fe': 800 # La Liga
+    '7875ad75-ec10-417f-ad32-8b5a48aab673': 700 # Serie A
+    'fbf330f5-efa4-436f-a521-c0380fc30fe1': 600 # Bundesliga
+    '15e8c024-3152-46a1-90e9-d8439f1d4141': 500 # Ligue 1
+  # GSP-7306 rev 22: leagues that use main-division subranking.
+  # Populate per-env with UUIDs of CFB, CBB, World Football, WCBB
+  # (whichever exist in this env's data). See local-dev.yaml for design.
+  divisionedLeagues:
+    - '8c67927f-ce59-4112-8de5-583c4f5985d0' # CFB
+    - '6e2dc3e0-cfd7-4d99-96d8-d3aaea6dd15a' # CBB (MCBB in PROD!)
+    - '604da8ab-a025-497b-9147-a3b8d5c0a9ca' # World Football
+    - 'dc3a30bb-f48a-4410-8872-c9499b396616' # WCBB

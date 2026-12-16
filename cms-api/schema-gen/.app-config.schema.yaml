@@ -1,1 +1,254 @@
-/Users/mamistry/github/sports-gsp-cms-api/v1/.app-config.schema.yaml
+type: object
+additionalProperties: false
+
+required:
+  - logLevel
+  - supportsComponentPagination
+  - enableNewRelic
+  - supportsJwt
+  - cache
+  - cacheInvalidation
+  - tenants
+  - supportedComponentTypes
+  - playgroundEnabled
+  - allowUnpublishedEntities
+  - db
+  - supportsSchemaMocks
+  - affiliatesApi
+  - watchInfo
+  - tagSearchPriorities
+  - liveActivity
+
+properties:
+  logLevel:
+    type: string
+  supportsComponentPagination:
+    type: boolean
+  enableNewRelic:
+    type: boolean
+  supportsJwt:
+    type: boolean
+  playgroundEnabled:
+    type: boolean
+  supportsSchemaMocks:
+    type: boolean
+  cache:
+    type: object
+    additionalProperties: false
+    required:
+      - supportsTls
+    properties:
+      supportsTls:
+        type: boolean
+      bypassResponseCacheForProgToolChannelQueries: { type: boolean }
+      ttlMap:
+        type: object
+        additionalProperties: true
+        properties:
+          watchInfoMaxAge: { type: number }
+          affiliatesApiResponseMaxAge: { type: number }
+          moduleMetaDataAuthorMaxAge: { type: number }
+  tenants:
+    type: object
+    additionalProperties: false
+    required:
+      - supportedTenants
+    properties:
+      supportsMultiTenancy: { type: boolean }
+      definedTenants:
+        $ref: '#/definitions/TenantsAvailable'
+      supportedTenants:
+        type: array
+        minItems: 1
+        items: { type: string }
+
+  supportedComponentTypes:
+    type: array
+    minItems: 2
+    items: { type: string }
+
+  allowUnpublishedEntities: { type: boolean }
+
+  db:
+    type: object
+    additionalProperties: false
+    required:
+      - autoIndex
+      - autoCreate
+      - supportsIamAuth
+      - supportsMixedMongoCollections
+      - enableDebug
+    properties:
+      autoIndex: { type: boolean }
+      autoCreate: { type: boolean }
+      supportsIamAuth: { type: boolean }
+      supportsMixedMongoCollections: { type: boolean }
+      enableDebug: { type: boolean }
+
+  affiliatesApi:
+    type: object
+    additionalProperties: false
+    properties:
+      baseUrl: { type: string }
+      apiVersion: { type: string }
+    required:
+      - baseUrl
+      - apiVersion
+
+  watchInfo:
+    type: object
+    additionalProperties: false
+    properties:
+      gameStatesToDisplayTvLinks:
+        type: array
+        items: { type: string }
+
+  # GSP-12802: `relatedTagsCap` is the max teams returned by liveActivityRelatedTags(scope: RELATED).
+  liveActivity:
+    type: object
+    additionalProperties: false
+    required:
+      - relatedTagsCap
+    properties:
+      relatedTagsCap:
+        type: number
+        minimum: 1
+
+  cacheInvalidation:
+    type: object
+    additionalProperties: false
+    required:
+      - enabledTenants
+    properties:
+      enabledTenants:
+        type: array
+        minItems: 1
+        items: { type: string }
+
+  # GSP-7306: tag-search prioritization config consumed by genereateShouldClause.
+  # `tagTypes` is env-agnostic (string keys). `leagues` and `divisions` are
+  # UUID-keyed and per-env (UUIDs differ across DEV/INT/QA/STAGE/PROD).
+  # Base config provides defaults + empty UUID maps; env files override.
+  tagSearchPriorities:
+    type: object
+    additionalProperties: false
+    required:
+      - tagTypes
+      - leagues
+      - divisions
+      - divisionedLeagues
+      - exactMatchBoost
+      - chronologicalBoost
+      - chronologicalPivotMs
+      - fuzzyMaxEdits
+      - fuzzyMinTermLength
+      - fuzzyPrefixLength
+    properties:
+      tagTypes:
+        type: object
+        # Keys are TagV2 type strings (Team, GameCast, League, Interest, Division, Conference, Creator, Sport, ...).
+        # Values are additive search-score boosts. Magnitudes are spaced so that
+        # tag-type tier always dominates league/division/text-match contributions.
+        additionalProperties:
+          type: number
+      leagues:
+        type: object
+        # Keys are TagV2 UUIDs for top-level Leagues (NFL, NBA, MLB, ...).
+        # Values are additive boosts applied via $search.equals on the `root` field.
+        # Empty `{}` is valid (e.g. in base config, or envs awaiting UUID collection).
+        additionalProperties:
+          type: number
+      divisions:
+        type: object
+        # Keys are TagV2 UUIDs for second-tier groupings (CFB/CBB Divisions like SEC,
+        # plus World Football sub-Leagues/Divisions like EPL, La Liga, Serie A).
+        # Values are additive boosts applied via $search.equals on the `parent` field.
+        additionalProperties:
+          type: number
+      # GSP-7306 rev 22: list of League tag UUIDs that use main-division
+      # subranking (CFB, CBB, WF, WCBB). Consumed by `_hasMainDivision`
+      # gate — Teams under these leagues are considered "main-conference"
+      # only if their `parent` matches a configured `divisions` entry;
+      # Teams in other conferences of these leagues rank below main.
+      # Teams under leagues NOT in this list (NFL, NBA, MLB, NHL, WNBA,
+      # G League) are always "main" regardless of `divisionRank`.
+      divisionedLeagues:
+        type: array
+        items:
+          type: string
+      exactMatchBoost:
+        type: number
+      chronologicalBoost:
+        type: number
+      chronologicalPivotMs:
+        type: number
+      # Atlas Search fuzzy `maxEdits` for the typo-tolerant text-match clauses
+      # in `buildTagSearchTextMatchClauses`. Atlas caps this at 2; values
+      # outside [1, 2] are rejected at query time. Higher = more typo
+      # tolerance but more false positives (especially on short shortNames).
+      # Values are clamped to [1, 2] by this schema (Atlas caps at 2).
+      # Set to 1 to limit matching to single-character typos; set to 2 for more tolerance (default).
+      # Lower values reduce false positives (especially on short shortNames).
+      fuzzyMaxEdits:
+        type: number
+        minimum: 1
+        maximum: 2
+      # GSP-7306 rev 13 (UAT fix): minimum sanitized term length that enables
+      # fuzzy text-match clauses. Terms shorter than this emit only the 5
+      # non-fuzzy clauses (autocomplete + text + equals for displayName +
+      # autocomplete + text for shortName), skipping the 2 fuzzy text clauses.
+      # Prevents fuzzy edit-distance from matching unrelated tokens on very
+      # short queries (e.g. "yan" matching "Ryan"/"Jan"/"Van" at maxEdits=2).
+      # Per-env configurable; recommended baseline is 4.
+      fuzzyMinTermLength:
+        type: number
+        minimum: 1
+        maximum: 20
+      # GSP-7306 rev 13 (UAT fix): Atlas Search `text.fuzzy.prefixLength` —
+      # number of leading characters that must match exactly before fuzzy
+      # edit-distance kicks in. Non-zero values (recommended 2) prevent
+      # fuzzy from matching tokens that diverge at the first character
+      # (e.g. "yan" vs "ryan"). See
+      # https://www.mongodb.com/docs/atlas/atlas-search/text/#fuzzy-search-options
+      fuzzyPrefixLength:
+        type: number
+        minimum: 0
+        maximum: 10
+
+definitions:
+  TenantSchema:
+    type: object
+    additionalProperties: false
+    required:
+      - dbPrefix
+      - enumName
+    properties:
+      dbPrefix: { type: string }
+      enumName: { type: string }
+  TenantsAvailable:
+    type: object
+    additionalProperties: false
+    required:
+      - aew-game
+      - br
+      - estadio-argentina
+      - estadio-brazil
+      - estadio-chile
+      - ncaa
+    properties:
+      test-tenant1:
+        $ref: '#/definitions/TenantSchema'
+      test-tenant2:
+        $ref: '#/definitions/TenantSchema'
+      aew-game:
+        $ref: '#/definitions/TenantSchema'
+      br:
+        $ref: '#/definitions/TenantSchema'
+      estadio-argentina:
+        $ref: '#/definitions/TenantSchema'
+      estadio-brazil:
+        $ref: '#/definitions/TenantSchema'
+      estadio-chile:
+        $ref: '#/definitions/TenantSchema'
+      ncaa:
+        $ref: '#/definitions/TenantSchema'
